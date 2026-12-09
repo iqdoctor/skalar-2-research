@@ -3,13 +3,16 @@
 _Updated 2026-12-09 · Codex_
 
 ## Test
-- [ ] Review the new visual transcriptions and TeX reproductions against the source scans, then rebuild and visually inspect `tex/spuntik-skalar-methodology.pdf`. The current working tree includes source transcriptions, diagrams, and a regenerated PDF; no validation was run during this close-out.
+- [ ] Rebuild and visually inspect `tex/spuntik-skalar-methodology.pdf` against the cited S-01/S-02 scans. Run `python3 tex/build_pdf.py`; confirm the build completes and inspect the reconstructed text, figures, and appended facsimiles. _(«Проверь незакоммиченные документы» · Codex · 09/12/2026)_
 
 ## Unblock
-- Nothing.
+Nothing.
+
+## Pending
+Nothing beyond the PDF/source verification above.
 
 ## Last change
-The worktree contains uncommitted changes to the methodology TeX/PDF and documentation, plus new transcription and figure files. `main` matches `origin/main` (0 ahead/behind); attribution of the worktree changes to this session is not established, so they were left untouched and uncommitted.
+Committed `dfe8491` (`Expand primary text reconstruction`, 36 files) and pushed to `origin/main`. Clarified the build checks in `tex/README.md`. The PDF was not rebuilt or visually compared with the source scans.
 
 ## Next session
-In `/Users/vp/skalar-2-research`, inspect the full diff and the visual transcription source images. Verify figure and text fidelity, run the documented PDF build, inspect the output, then commit only changes whose ownership is clear.
+In `/Users/vp/skalar-2-research`, run the documented PDF build and compare the manual transcriptions and figures against their cited source scans. Do not repeat the completed commit or reopen the documentation wording unless verification finds a concrete issue.
