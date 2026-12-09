@@ -1,0 +1,160 @@
+% Векторные реконструкции по скриншотам S-02, с. 18–23.
+% Требуются TikZ, graphicx и caption (они уже подключены в основном документе).
+
+% Точный фрагмент исходной страницы: координаты и размеры заданы в пикселях.
+% Изображение страницы масштабируется до ширины 13.99 см (100 px = 1 см).
+\newcommand{\SzeroTwoSourceCrop}[4]{%
+  \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center)]
+    \path[use as bounding box] (0,0) rectangle ({#3/100},{#4/100});
+    \begin{scope}
+      \clip (0,0) rectangle ({#3/100},{#4/100});
+      \node[anchor=north west,inner sep=0pt] at ({-#1/100},{(#2+#4)/100})
+        {\includegraphics[width=13.99cm]{assets/source-vol5-p23.png}};
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+\newcommand{\SzeroTwoNetworkFigThree}{%
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=1.05cm,>=stealth,
+  ev/.style={circle,draw,fill=white,minimum size=7mm,inner sep=0pt,line width=.8pt},
+  work/.style={->,line width=.8pt},
+  lab/.style={font=\small,fill=white,inner sep=1pt}]
+  % Единая геометрия событий и работ используется на рис. 3, 3а и 4.
+  \coordinate (p1) at (0,0);
+  \coordinate (p2) at (1.45,1.42);
+  \coordinate (p3) at (1.45,0);
+  \coordinate (p4) at (1.45,-1.42);
+  \coordinate (p5) at (2.95,1.42);
+  \coordinate (p6) at (2.95,0);
+  \coordinate (p7) at (2.95,-1.42);
+  \coordinate (p9) at (4.38,.78);
+  \coordinate (p8) at (4.38,-.78);
+  \coordinate (p10) at (5.9,1.42);
+  \coordinate (p11) at (6.55,.12);
+  \draw[work] (p1)--node[lab,above left]{1} (p2);
+  \draw[work] (p2)--node[lab,above]{2} (p5);
+  \draw[work] (p2)--node[lab,above right]{3} (p6);
+  \draw[work] (p1)--node[lab,above]{4} (p3);
+  \draw[work] (p3)--node[lab,above]{6} (p6);
+  \draw[work] (p6)--node[lab,above]{5} (p9);
+  \draw[work] (p9)--node[lab,above]{12} (p10);
+  \draw[work] (p10)--node[lab,right]{13} (p11);
+  \draw[work] (p1)--node[lab,below left]{8} (p4);
+  \draw[work] (p4)--node[lab,above right]{9} (p6);
+  \draw[work] (p4)--node[lab,below]{10} (p7);
+  \draw[work] (p7)--node[lab,above right]{15} (p8);
+  \draw[work] (p6)--node[lab,below right]{14} (p8);
+  \draw[work] (p8)--node[lab,above]{7} (p11);
+  \draw[work] (p5)--node[lab,above]{11} (p10);
+  % Рис. 3 намеренно оставляет события ненумерованными.
+  \foreach \pt in {p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11} \node[ev] at (\pt) {};
+\end{tikzpicture}
+\captionof{figure}{Рис. 3. Трансформация стрелочной диаграммы Ганта в сеть}
+\end{center}}
+
+\newcommand{\SzeroTwoNetworkFigThreeA}{%
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=1.05cm,>=stealth,
+  ev/.style={circle,draw,fill=white,minimum size=7mm,inner sep=0pt,line width=.8pt,font=\small\bfseries},
+  work/.style={->,line width=.8pt},
+  lab/.style={font=\small,fill=white,inner sep=1pt}]
+  \coordinate (p1) at (0,0); \coordinate (p2) at (1.45,1.42);
+  \coordinate (p3) at (1.45,0); \coordinate (p4) at (1.45,-1.42);
+  \coordinate (p5) at (2.95,1.42); \coordinate (p6) at (2.95,0);
+  \coordinate (p7) at (2.95,-1.42); \coordinate (p9) at (4.38,.78);
+  \coordinate (p8) at (4.38,-.78); \coordinate (p10) at (5.9,1.42);
+  \coordinate (p11) at (6.55,.12);
+  \draw[work] (p1)--node[lab,above left]{1} (p2);
+  \draw[work] (p2)--node[lab,above]{2} (p5);
+  \draw[work] (p2)--node[lab,above right]{3} (p6);
+  \draw[work] (p1)--node[lab,above]{4} (p3);
+  \draw[work] (p3)--node[lab,above]{6} (p6);
+  \draw[work] (p6)--node[lab,above]{5} (p9);
+  \draw[work] (p9)--node[lab,above]{12} (p10);
+  \draw[work] (p10)--node[lab,right]{13} (p11);
+  \draw[work] (p1)--node[lab,below left]{8} (p4);
+  \draw[work] (p4)--node[lab,above right]{9} (p6);
+  \draw[work] (p4)--node[lab,below]{10} (p7);
+  \draw[work] (p7)--node[lab,above right]{15} (p8);
+  \draw[work] (p6)--node[lab,below right]{14} (p8);
+  \draw[work] (p8)--node[lab,above]{7} (p11);
+  \draw[work] (p5)--node[lab,above]{11} (p10);
+  \node[ev] at (p1) {1}; \node[ev] at (p2) {2};
+  \node[ev] at (p3) {3}; \node[ev] at (p4) {4};
+  \node[ev] at (p5) {5}; \node[ev] at (p6) {6};
+  \node[ev] at (p7) {7}; \node[ev] at (p8) {8};
+  \node[ev] at (p9) {9}; \node[ev] at (p10) {10};
+  \node[ev] at (p11) {11};
+\end{tikzpicture}
+\captionof{figure}{Рис. 3а. Сеть с нумерованными событиями}
+\end{center}}
+
+\newcommand{\SzeroTwoNetworkFigFour}{%
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=1.05cm,>=stealth,
+  ev/.style={circle,draw,fill=white,minimum size=7mm,inner sep=0pt,line width=.8pt,font=\small\bfseries},
+  work/.style={->,line width=.8pt},
+  lab/.style={font=\small\bfseries,fill=white,inner sep=1pt}]
+  \coordinate (p1) at (0,0); \coordinate (p2) at (1.45,1.42);
+  \coordinate (p3) at (1.45,0); \coordinate (p4) at (1.45,-1.42);
+  \coordinate (p5) at (2.95,1.42); \coordinate (p6) at (2.95,0);
+  \coordinate (p7) at (2.95,-1.42); \coordinate (p9) at (4.38,.78);
+  \coordinate (p8) at (4.38,-.78); \coordinate (p10) at (5.9,1.42);
+  \coordinate (p11) at (6.55,.12);
+  \draw[work] (p1)--node[lab,above left]{20} (p2);
+  \draw[work] (p2)--node[lab,above]{8} (p5);
+  \draw[work] (p2)--node[lab,above right]{12} (p6);
+  \draw[work] (p1)--node[lab,above]{10} (p3);
+  \draw[work] (p3)--node[lab,above]{6} (p6);
+  \draw[work] (p6)--node[lab,above]{12} (p9);
+  \draw[work] (p9)--node[lab,above]{2} (p10);
+  \draw[work] (p10)--node[lab,right]{5} (p11);
+  \draw[work] (p1)--node[lab,below left]{4} (p4);
+  \draw[work] (p4)--node[lab,above right]{10} (p6);
+  \draw[work] (p4)--node[lab,below]{12} (p7);
+  \draw[work] (p7)--node[lab,above right]{20} (p8);
+  \draw[work] (p6)--node[lab,below right]{8} (p8);
+  \draw[work] (p8)--node[lab,above]{5} (p11);
+  \draw[work] (p5)--node[lab,above]{8} (p10);
+  \node[ev] at (p1) {1}; \node[ev] at (p2) {2};
+  \node[ev] at (p3) {3}; \node[ev] at (p4) {4};
+  \node[ev] at (p5) {5}; \node[ev] at (p6) {6};
+  \node[ev] at (p7) {7}; \node[ev] at (p8) {8};
+  \node[ev] at (p9) {9}; \node[ev] at (p10) {10};
+  \node[ev] at (p11) {11};
+\end{tikzpicture}
+\captionof{figure}{Рис. 4. Сетевой график}
+\end{center}}
+
+\newcommand{\SzeroTwoNetworkFigFive}{%
+\begin{center}
+\begin{tikzpicture}[>=stealth, x=1cm,y=1cm,
+  box/.style={draw,align=center,minimum width=2.8cm,minimum height=1cm,font=\small},
+  note/.style={align=center,font=\small},
+  arrow/.style={->,line width=.8pt}]
+  % Верхний цикл запроса фактического состояния работ.
+  \node[box] (reqa) at (0,3.2) {Запрос\\данных о работах};
+  \node[note] (mon) at (4,3.2) {Понедельник\\Заполняются запросы\\данных о работе};
+  \node[box] (reqb) at (8,3.2) {Запрос\\данных о работах};
+  \draw[arrow] (mon.west)--(reqa.east);
+  \draw[arrow] (mon.east)--(reqb.west);
+
+  \node[box] (calcA) at (.6,.7) {Расчетная таблица\\дата запроса\\тема №1\\[2pt]\emph{сеть}};
+  \node[box] (calcB) at (7.4,.7) {Расчетная таблица\\дата запроса\\тема №2\\[2pt]\emph{сеть}};
+  \draw[arrow] (reqa.south east)--(calcA.north west);
+  \draw[arrow] (reqb.south west)--(calcB.north east);
+  \node[note,font=\scriptsize] at (4,2.0) {Вторник\\По полученным данным\\корректируются таблицы,\\производится расчет сетей\\по темам};
+
+  \node[inner sep=0pt] (sum) at (4,-.5) {\SzeroTwoSourceCrop{635}{456}{250}{124}};
+  \node[inner sep=0pt] (stateA) at (1.3,-1.8) {\SzeroTwoSourceCrop{335}{600}{260}{70}};
+  \node[inner sep=0pt] (stateB) at (6.7,-1.8) {\SzeroTwoSourceCrop{930}{600}{260}{70}};
+  \draw[arrow] (calcA.south)--(stateA.north);
+  \draw[arrow] (calcB.south)--(stateB.north);
+  \draw[arrow] (sum.south)--node[right,font=\scriptsize]{четверг}(4,-2.15);
+  \node[inner sep=0pt] (result) at (4,-2.85) {\SzeroTwoSourceCrop{315}{683}{890}{55}};
+  \draw[arrow] (stateA.south) -- (result.north west);
+  \draw[arrow] (stateB.south) -- (result.north east);
+\end{tikzpicture}
+\captionof{figure}{Рис. 5. Последовательность обработки данных в информационной системе «СЕТЬ-1»}
+\end{center}}

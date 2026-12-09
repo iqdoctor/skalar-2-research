@@ -1,0 +1,98 @@
+% Векторная реконструкция рисунков S-02, с. 17.
+% Использует библиотеки patterns и arrows.meta, загруженные главным документом.
+\newcommand{\SzeroTwoFigGantt}{%
+\begin{center}
+\begin{tikzpicture}[
+  x=0.82cm,y=0.40cm,
+  every node/.style={font=\footnotesize},
+  grid/.style={draw=black,line width=.35pt},
+  bar/.style={draw=black,line width=.65pt}
+]
+% Временные границы интервалов восстановлены по положению штриховок
+% относительно месячной сетки исходного снимка; дробные доли месяца приблизительны.
+\def\leftedge{-4.35}
+\def\rightedge{12}
+\def\top{1.15}
+\def\bottom{-15.5}
+\draw[grid] (\leftedge,\top) rectangle (\rightedge,\bottom);
+\draw[grid] (-3.35,\top) -- (-3.35,\bottom);
+\draw[grid] (0,\top) -- (0,\bottom);
+\node[font=\scriptsize\bfseries,align=center] at (-3.85,.78) {№\\работ};
+\node[font=\scriptsize\bfseries,align=center] at (-1.68,.78) {Наименование работ};
+\node[font=\scriptsize\bfseries] at (6,.98) {Месяцы};
+\foreach \m/\roman in {1/I,2/II,3/III,4/IV,5/V,6/VI,7/VII,8/VIII,9/IX,10/X,11/XI,12/XII}{
+  \draw[grid] (\m-1,.55) rectangle (\m,.15);
+  \node at (\m-.5,.35) {\roman};
+  \draw[grid] (\m,0) -- (\m,\bottom);
+}
+\draw[grid] (\leftedge,0) -- (\rightedge,0);
+\foreach \i in {1,...,15}{
+  \pgfmathsetmacro{\yy}{-\i}
+  \draw[grid] (\leftedge,\yy) -- (\rightedge,\yy);
+  \node at (-3.85,\yy+.5) {\i};
+}
+% Полосы: начало–конец в месяцах от начала I; названия работ в источнике пусты.
+\draw[bar,pattern=north east lines] (0,-1) rectangle (4.80,0);
+\draw[bar,pattern=north west lines] (4.80,-2) rectangle (6.67,-1);
+\draw[bar,pattern=north east lines] (4.80,-3) rectangle (7.65,-2);
+\draw[bar,pattern=horizontal lines] (0,-4) rectangle (2.43,-3);
+\draw[bar,pattern=crosshatch] (7.55,-5) rectangle (10.50,-4);
+\draw[bar,pattern=north east lines] (2.35,-6) rectangle (3.85,-5);
+\draw[bar,pattern=north east lines] (8.95,-7) rectangle (10.30,-6);
+\draw[bar,pattern=horizontal lines] (0,-8) rectangle (1.00,-7);
+\draw[bar,pattern=vertical lines] (1.00,-9) rectangle (3.40,-8);
+\draw[bar,pattern=grid] (1.00,-10) rectangle (3.80,-9);
+\draw[bar,pattern=north west lines] (6.70,-11) rectangle (8.60,-10);
+\draw[bar,pattern=crosshatch] (10.40,-12) rectangle (10.90,-11);
+\draw[bar,pattern=horizontal lines] (10.80,-13) rectangle (12,-12);
+\draw[bar,pattern=horizontal lines] (7.05,-14) rectangle (9.00,-13);
+\draw[bar,pattern=vertical lines] (3.80,-15) rectangle (8.60,-14);
+\end{tikzpicture}
+\captionof{figure}{Рис. 1. План-диаграмма Ганта}
+\end{center}%
+}
+
+\newcommand{\SzeroTwoFigGanttTransform}{%
+\begin{center}
+\begin{tikzpicture}[
+  x=0.82cm,y=0.40cm,
+  every node/.style={font=\footnotesize},
+  grid/.style={draw=black,line width=.35pt},
+  event/.style={circle,draw=black,fill=white,inner sep=0pt,minimum size=7pt,line width=.55pt},
+  work/.style={-{Latex[length=1.5mm,width=1.1mm]},line width=.65pt}
+]
+% Та же месячная шкала и те же интервалы работ, что на рис. 1.
+\def\leftedge{-4.35}
+\def\rightedge{12}
+\def\bottom{-15}
+\draw[grid] (\leftedge,.55) rectangle (\rightedge,\bottom);
+\draw[grid] (-3.35,.55) -- (-3.35,\bottom);
+\draw[grid] (0,.55) -- (0,\bottom);
+\node[font=\scriptsize\bfseries,align=center] at (-3.85,.18) {№\\работ};
+\node[font=\scriptsize\bfseries,align=center] at (-1.68,.18) {Наименование\\работ};
+\node[font=\scriptsize\bfseries] at (6,.38) {Месяцы};
+\foreach \m/\roman in {1/I,2/II,3/III,4/IV,5/V,6/VI,7/VII,8/VIII,9/IX,10/X,11/XI,12/XII}{
+  \draw[grid] (\m-1,.05) rectangle (\m,-.45);
+  \node at (\m-.5,-.20) {\roman};
+  \draw[grid] (\m,-.45) -- (\m,\bottom);
+}
+\draw[grid] (\leftedge,-.45) -- (\rightedge,-.45);
+\foreach \i in {1,...,15}{
+  \pgfmathsetmacro{\yy}{-\i+.05}
+  \draw[grid] (\leftedge,\yy) -- (\rightedge,\yy);
+  \node at (-3.85,\yy+.5) {\i};
+}
+\foreach \i/\start/\finish in {
+  1/0/4.80, 2/4.80/6.67, 3/4.80/7.65, 4/0/2.43, 5/7.55/10.50,
+  6/2.35/3.85, 7/8.95/10.30, 8/0/1.00, 9/1.00/3.40, 10/1.00/3.80,
+  11/6.70/8.60, 12/10.40/10.90, 13/10.80/12.00, 14/7.05/9.00, 15/3.80/8.60
+}{
+  \pgfmathsetmacro{\yy}{-\i+.05}
+  \draw[work] (\start,\yy) -- (\finish,\yy);
+  \node[event] at (\start,\yy) {};
+  \node[event] at (\finish,\yy) {};
+}
+\end{tikzpicture}
+\captionof{figure}{Рис. 2. Трансформация диаграммы Ганта}
+\end{center}%
+}

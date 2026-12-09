@@ -1,0 +1,119 @@
+% Реконструкции по изображениям S-02, с. 12, 13, 15.
+% Требует уже загруженных TikZ и caption (для \captionof).
+
+\newcommand{\SzeroTwoFigOne}{%
+\begin{center}
+\begin{tikzpicture}[
+  font=\small, >=Latex,
+  box/.style={draw, rectangle, align=center, inner sep=5pt},
+  arrow/.style={->, thick}
+]
+  \node[box, text width=4.5cm, minimum height=3.0cm] (memory) at (0,0)
+    {Память руководителя:\\список всех работ,\\которые нужны для\\решения задачи\\подразделения};
+  \node[box, text width=5.4cm, minimum height=1.1cm] (work) at (7.1,1.55)
+    {Работа, выполняемая данным\\подчиненным};
+  \node[box, text width=5.4cm, minimum height=1.7cm] (decision) at (7.1,-0.9)
+    {1. Есть данная работа в списке\\2. Будет ли эта работа в\\следующем списке};
+  \node[align=center] (cancel) at (12.15,-0.1) {Отменить};
+  \node[align=center] (continue) at (12.2,-1.8) {Продолжить};
+  \node[align=center] at (7.1,-2.0) {Решающий блок};
+  \draw[arrow] (memory.east) -- (decision.west);
+  \draw[arrow] (work.south) -- (decision.north);
+  \draw[arrow] (decision.east) -- ++(0.65,0) |- (cancel.west);
+  \draw[arrow] (decision.east) -- ++(0.65,0) |- (continue.west);
+\end{tikzpicture}
+\captionof{figure}{Рис. 1. Блок-схема решения руководителя}
+\end{center}%
+}
+
+\newcommand{\SzeroTwoFigTwo}{%
+\begin{center}
+\begin{tikzpicture}[
+  font=\small, >=Latex,
+  box/.style={draw, rectangle, align=left, text width=4.0cm, minimum height=2.0cm, inner sep=6pt},
+  arrow/.style={->, thick}
+]
+  \node[box] (one) at (0,0) {\textbf{1.} Список\\[3pt] 1. Что мы имеем\\2. Что у нас нехорошо? Что нам не нравится?};
+  \node[box] (two) at (5.25,0) {\textbf{2.} Список\\[3pt] 1. Что из того, что нам не нравится, доступно устранению};
+  \node[box] (three) at (10.5,0) {\textbf{3. Список работ}\\по устранению доступных дефектов (недостатков)};
+  \draw[arrow] (one.east) -- (two.west);
+  \draw[arrow] (two.east) -- (three.west);
+\end{tikzpicture}
+\captionof{figure}{Рис. 2. Блок-схема составления плана}
+\end{center}%
+}
+
+\newcommand{\SzeroTwoFigThree}{%
+\begin{center}
+\begin{tikzpicture}[
+  font=\small, >=Latex,
+  box/.style={draw, rectangle, align=left, text width=4.5cm, minimum height=3.0cm, inner sep=6pt},
+  arrow/.style={->, thick}
+]
+  \node[box] (inventory) at (0,0)
+    {\textbf{1) Что имеется:}\\а) у нас;\\б) за рубежом.\\[5pt]\textbf{2) Что нехорошо:}\\а) у нас;\\б) за рубежом.};
+  \node[box, text width=5.0cm, minimum height=3.0cm] (goals) at (6.0,0)
+    {\textbf{2. Что должно быть:}\\список дефектов, которых не будет в проектируемой системе — Перечень конечных целей};
+  \node[box, text width=5.0cm, minimum height=3.0cm] (achieve) at (12.2,0)
+    {\textbf{3. Служба достижения поставленных целей}\\а) составление полного списка работ — план;\\б) реализация плана};
+  \node[box, text width=3.1cm, minimum height=0.8cm] (direction) at (6.0,3.0) {Дирекция};
+  \draw[arrow] (direction.south) -- (goals.north);
+  \draw[arrow] (direction.south west) -- (inventory.north);
+  \draw[arrow] (direction.south east) -- (achieve.north);
+\end{tikzpicture}
+\captionof{figure}{Рис. 3.}
+\end{center}%
+}
+
+\newcommand{\SzeroTwoFigFour}{%
+\begin{center}
+\begin{tikzpicture}[
+  font=\small, >=Latex,
+  task/.style={draw, rectangle, align=left, text width=3.3cm, minimum height=1.0cm, inner sep=5pt},
+  arrow/.style={->, thick}
+]
+  % Top row: steps 1 -> 2 -> 5.
+  \node[task] (t1) at (0,1.45) {Работа с\\руководством\hfill\textcircled{1}};
+  \node[task] (t2) at (4.35,1.45) {Приказ об\\обучении персонала\hfill\textcircled{2}};
+  \node[task] (t5) at (8.7,1.45) {Зачеты по\\частным сетям тем\hfill\textcircled{5}};
+  % Middle and bottom rows.
+  \node[task] (t3) at (4.35,0) {Оценка системы\\документов\hfill\textcircled{3}};
+  \node[task] (t6) at (8.7,0) {Сшивание\\общей сети\hfill\textcircled{6}};
+  \node[task] (t4) at (4.35,-1.45) {Оборудование\\центра СПУ\hfill\textcircled{4}};
+  \node[task] (t7) at (8.7,-1.45) {Рассылка запросов\\данных о работах\hfill\textcircled{7}};
+  \draw[arrow] (t1.east) -- (t2.west);
+  \draw[arrow] (t2.east) -- (t5.west);
+  \draw[arrow] (t5.south) -- (t6.north);
+  \draw[arrow] (t6.south) -- (t7.north);
+  \draw (t1.south) -- (0,0.65) -- (1.6,0.65) -- (1.6,0);
+  \draw[arrow] (1.6,0) -- (t3.west);
+  \draw (1.6,0) -- (1.6,-1.45);
+  \draw[arrow] (1.6,-1.45) -- (t4.west);
+  \draw[arrow] (t3.east) -- (t6.west);
+  \draw[arrow] (t4.east) -- (t7.west);
+  \draw[arrow] (t7.east) -- ++(0.8,0);
+\end{tikzpicture}
+\captionof{figure}{Рис. 4. Блок-схема эффективного ввода системы СПУ для управления НИИ}
+\end{center}%
+}
+
+\newcommand{\SzeroTwoFigFive}{%
+\begin{center}
+\begin{tikzpicture}[
+  font=\small, >=Latex,
+  arrow/.style={->, thick}
+]
+  \node[align=center] (resources) at (0,1.4) {ресурсы};
+  \node[draw, rectangle, minimum width=5.2cm, minimum height=1.5cm, align=center] (system) at (5.5,0) {$\Omega$};
+  \node[align=center] (result) at (10.5,1.4) {результат};
+  \node[align=center] (losses) at (5.5,-2.1) {потери};
+  \draw[thick] (-1.8,0.85) -- (system.west);
+  \draw[thick] (-1.8,0.35) -- (system.west);
+  \draw[thick] (-1.8,-0.15) -- (system.west);
+  \draw[arrow] (system.east) -- (11.8,0);
+  \draw[arrow] (5.5,-0.75) -- (losses.north);
+\end{tikzpicture}
+\captionof{figure}{Рис. 5. Работа с руководством: определение понятия «руководитель»}
+\emph{(Рукопись обрывается)}
+\end{center}
+}

@@ -1,0 +1,19 @@
+% Векторная реконструкция матрицы по снимку S-02, с. 44.
+\newcommand{\SzeroTwoTheoryFigFive}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  cell/.style={draw=black,line width=.55pt,minimum width=.8cm,minimum height=.5cm,inner sep=0pt,align=center,font=\small}]
+  % Заголовки столбцов начинаются над матрицей, со сдвигом относительно меток строк.
+  \foreach \col/\entry in {0/331,1/332,2/333,3/334,4/335}{
+    \node[cell] at ({.8+\col*.8},1.0) {\entry};
+  }
+  \foreach \row/\entry in {0/331,1/332,2/333,3/334,4/335}{
+    \node[cell] at (0,{.5-\row*.5}) {\entry};
+    \foreach \col in {0,1,2,3,4}{
+      \node[cell] at ({.8+\col*.8},{.5-\row*.5}) {};
+    }
+  }
+\end{tikzpicture}
+\captionof{figure}{Рис. 5. Матрица структуры теории управлений}
+\end{center}%
+}

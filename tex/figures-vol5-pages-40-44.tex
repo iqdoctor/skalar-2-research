@@ -1,0 +1,99 @@
+% Рисунки по изображениям S-02, с. 40–44. Проверка по факсимиле обязательна:
+% состав связей и подписи графов в источнике переданы вручную.
+
+\newcommand{\SzeroTwoTheoryFigOne}{%
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small]
+  \node[draw,rectangle,minimum width=1.2cm,minimum height=.72cm] (decision) at (0,0) {$P(t)$};
+  \draw[->,thick] (-2.35,0) -- (decision.west);
+  \node[anchor=east] at (-2.4,0) {$\bar{x}(t)$};
+  \draw[->,thick] (decision.east) -- (2.25,.38);
+  \draw[->,thick] (decision.east) -- (2.25,-.38);
+  \node[anchor=west] at (2.3,0) {$\bar{y}(t)$};
+\end{tikzpicture}
+\captionof{figure}{Рис. 1. «Решающий элемент»}
+\end{center}%
+}
+
+\newcommand{\SzeroTwoTheoryFigTwo}{%
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,baseline=(current bounding box.center)]
+  \tikzset{matrixcell/.style={draw,minimum width=.86cm,minimum height=.48cm,inner sep=1pt,align=center}}
+  \foreach \i/\n in {0/1,1/2,2/3}{
+    \node[matrixcell] at ({.86+\i*.86},.75) {\n};}
+  \foreach \i/\n in {0/1,1/2,2/3}{
+    \node[matrixcell] at (0,{.27-\i*.48}) {\n};
+    \foreach \j in {0,1,2}{
+      \node[matrixcell] at ({.86+\j*.86},{.27-\i*.48}) {};
+    }}
+  \node at (.86,.27) {5--6};
+  \node at (1.72,-.21) {7--8};
+  \node at (2.58,-.69) {9--12};
+  \begin{scope}[xshift=4.6cm]
+    \node[draw,circle,minimum size=.62cm] (one) at (0,1.05) {1};
+    \node[draw,circle,minimum size=.62cm] (two) at (1.35,-.05) {2};
+    \node[draw,circle,minimum size=.62cm] (three) at (0,-1.15) {3};
+    \draw[->] (one) to[bend left=6] (two);
+    \draw[->] (two) to[bend left=6] (one);
+    \draw[->] (two) to[bend left=6] (three);
+    \draw[->] (three) to[bend left=6] (two);
+    \draw[->] (three) to[bend left=6] (one);
+    \draw[->] (one) to[bend left=6] (three);
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Рис. 2. Матрица и граф структуры дедуктивной теории}
+\end{center}%
+}
+
+\newcommand{\SzeroTwoTheoryFigThree}{%
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\scriptsize,baseline=(current bounding box.center)]
+  \tikzset{matrixcell/.style={draw,minimum width=.8cm,minimum height=.5cm,inner sep=1pt,align=center}}
+  \foreach \i/\n in {0/111,1/112,2/113,3/114,4/115}{
+    \node[matrixcell] at ({.86+\i*.8},2.5) {\n};}
+  \foreach \i/\n in {0/111,1/112,2/113,3/114,4/115}{
+    \node[matrixcell] at (0,{2.0-\i*.5}) {\n};
+    \foreach \j in {0,1,2,3,4}{
+      \node[matrixcell] at ({.86+\j*.8},{2.0-\i*.5}) {};
+    }}
+  \begin{scope}[xshift=6.0cm,yshift=.12cm]
+    \tikzset{theoryvertex/.style={draw,circle,minimum size=.53cm,inner sep=1pt,font=\scriptsize}}
+    \node[theoryvertex] (v111) at (0,1.25) {111};
+    \node[theoryvertex] (v112) at (1.52,1.45) {112};
+    \node[theoryvertex] (v113) at (2.05,.05) {113};
+    \node[theoryvertex] (v114) at (1.05,-1.15) {114};
+    \node[theoryvertex] (v115) at (-.18,-.35) {115};
+    \foreach \a/\b in {v111/v112,v111/v113,v111/v114,v111/v115,
+      v112/v113,v112/v114,v112/v115,v113/v114,v113/v115,v114/v115}{%
+      \draw[->,line width=.4pt] (\a) to[bend left=4] (\b);
+      \draw[->,line width=.4pt] (\b) to[bend left=4] (\a);}
+    \node[above] at (v111.north) {$L$};
+    \node[above] at (v112.north) {$T$};
+    \node[right] at (v113.east) {$\pi$};
+    \node[below right] at (v114.south east) {$N$};
+    \node[below left] at (v115.south west) {$S_{\pi}$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Рис. 3. Матрица и граф структуры теории решений}
+\end{center}%
+}
+
+\newcommand{\SzeroTwoTheoryFigFour}{%
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \tikzset{matrixcell/.style={draw,minimum width=.8cm,minimum height=.5cm,inner sep=1pt,align=center}}
+  \foreach \i/\n in {0/221,1/222,2/223,3/224,4/225}{
+    \node[matrixcell] at ({.86+\i*.8},2.5) {\n};}
+  \foreach \i/\n in {0/221,1/222,2/223,3/224,4/225}{
+    \node[matrixcell] at (0,{2.0-\i*.5}) {\n};
+    \foreach \j in {0,1,2,3,4}{
+      \node[matrixcell] at ({.86+\j*.8},{2.0-\i*.5}) {};
+    }}
+\end{tikzpicture}
+\captionof{figure}{Рис. 4. Матрица структуры теории потоков}
+\end{center}%
+}
+
+% Рис. 5 на странице 44 — матрица управлений; макрос вынесен в отдельный
+% файл, чтобы его можно было сверять и редактировать независимо.
+\input{figure-vol5-p44.tex}

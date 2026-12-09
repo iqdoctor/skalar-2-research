@@ -1,0 +1,51 @@
+% Figures 1–7 redrawn from or clipped directly out of screenshots of
+% the corresponding pages of the primary 2021 reprint (S-02, pp. 25–31).
+% Dense and handwritten schemes remain exact page-image crops; no labels
+% have been reconstructed where the scan does not support a reliable reading.
+
+\newcommand{\SputnikFigOne}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % The source has an unlabelled oval path between two circular events.
+  \draw[line width=.85pt] (0,0) ellipse (3.15cm and 1.18cm);
+  \fill[white] (-3.15,0) circle (0.34cm);
+  \draw[line width=.85pt] (-3.15,0) circle (0.34cm);
+  \fill[white] (3.15,0) circle (0.34cm);
+  \draw[line width=.85pt] (3.15,0) circle (0.34cm);
+  \node[below left=1pt] at (-3.38,-.23) {$H$};
+  \node[below right=1pt] at (3.38,-.23) {$K$};
+\end{tikzpicture}
+\captionof{figure}{Рис. 1}
+\end{center}}
+
+% These crops are taken from the tracked screenshots of the source pages.
+% Dense and handwritten detail is preserved without speculative tracing.
+\newcommand{\SputnikSourceCrop}[3]{%
+\begin{center}
+  \includegraphics[width=#2cm]{assets/#1}
+  \captionof{figure}{#3}
+\end{center}}
+
+\newcommand{\SputnikFigTwo}{%
+  \SputnikSourceCrop{figure-vol5-1968-p26.png}{7.86}%
+    {Рис. 2. Разбиение задачи на подзадачи. Связи (работы), отмеченные пунктирной линией, при этом теряются и должны быть впоследствии восстановлены}}
+
+\newcommand{\SputnikFigThree}{%
+  \SputnikSourceCrop{figure-vol5-1968-p27.png}{6.62}%
+    {Рис. 3. Создание скелетов разработки и проводящей ее организации}}
+
+\newcommand{\SputnikFigFour}{%
+  \SputnikSourceCrop{figure-vol5-1968-p28.png}{2.96}%
+    {Рис. 4. Перенесение информационных связей (указанных пунктирной линией) на более низкий уровень}}
+
+\newcommand{\SputnikFigFive}{%
+  \SputnikSourceCrop{figure-vol5-1968-p29.png}{10.91}%
+    {Рис. 5. Структура разработки после превращения информационных связей в работы}}
+
+\newcommand{\SputnikFigSix}{%
+  \SputnikSourceCrop{figure-vol5-1968-p30.png}{10.88}%
+    {Рис. 6. Схема потоков информации в системе СПУТНИК}}
+
+\newcommand{\SputnikFigSeven}{%
+  \SputnikSourceCrop{figure-vol5-1968-p31.png}{11.73}%
+    {Рис. 7. Формат строк в документах системы СПУТНИК-1}}
